@@ -76,17 +76,9 @@ export default function HybridWorkCalculator() {
     let exit;
 
     if (clockMode === "12h") {
-      entry = convert12hToMinutes(
-        entryHour,
-        entryMinute,
-        entryPeriod
-      );
+      entry = convert12hToMinutes(entryHour, entryMinute, entryPeriod);
 
-      exit = convert12hToMinutes(
-        exitHour,
-        exitMinute,
-        exitPeriod
-      );
+      exit = convert12hToMinutes(exitHour, exitMinute, exitPeriod);
     } else {
       entry = convert24hToMinutes(entry24);
       exit = convert24hToMinutes(exit24);
@@ -104,8 +96,7 @@ export default function HybridWorkCalculator() {
       return;
     }
 
-    const remainingMinutes =
-      TOTAL_WORK_MINUTES - officeDuration;
+    const remainingMinutes = TOTAL_WORK_MINUTES - officeDuration;
 
     if (remainingMinutes <= 0) {
       setResult({
@@ -124,14 +115,10 @@ export default function HybridWorkCalculator() {
     setResult({
       officeHours: officeDuration,
       wfhFrom:
-        clockMode === "12h"
-          ? formatTime12h(wfhStart)
-          : formatTime24h(wfhStart),
+        clockMode === "12h" ? formatTime12h(wfhStart) : formatTime24h(wfhStart),
 
       wfhTo:
-        clockMode === "12h"
-          ? formatTime12h(wfhEnd)
-          : formatTime24h(wfhEnd),
+        clockMode === "12h" ? formatTime12h(wfhEnd) : formatTime24h(wfhEnd),
 
       remaining: remainingMinutes,
     });
@@ -143,7 +130,7 @@ export default function HybridWorkCalculator() {
     minute,
     setMinute,
     period,
-    setPeriod
+    setPeriod,
   ) => (
     <div className="grid grid-cols-3 gap-2">
       <select
@@ -196,51 +183,34 @@ export default function HybridWorkCalculator() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-slate-900 to-black flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-6 text-white">
-
+      <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-5 text-white">
         {/* Header */}
         <div className="text-center mb-6">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-500 flex items-center justify-center shadow-lg mb-4">
             <Briefcase size={30} />
           </div>
 
-          <h1 className="text-2xl font-bold">
-            Hybrid Work Calculator
-          </h1>
+          <h1 className="text-2xl font-bold">Hybrid Work Calculator</h1>
 
           <p className="text-sm text-gray-300 mt-1">
             Smart WFH timing calculator
           </p>
-          <p className="text-sm text-gray-300 mt-1">
-            For Infosian
-          </p>
+          <p className="text-sm text-gray-300 mt-1">For Infosian</p>
         </div>
 
         {/* Clock Toggle */}
         <div className="flex items-center justify-between bg-white/10 border border-white/20 rounded-2xl p-4 mb-4">
           <div>
-            <p className="font-semibold">
-              Clock Mode
-            </p>
+            <p className="font-semibold">Clock Mode</p>
 
-            <p className="text-xs text-gray-400">
-              Switch between 12h & 24h
-            </p>
+            <p className="text-xs text-gray-400">Switch between 12h & 24h</p>
           </div>
 
           <button
-            onClick={() =>
-              setClockMode(
-                clockMode === "12h" ? "24h" : "12h"
-              )
-            }
+            onClick={() => setClockMode(clockMode === "12h" ? "24h" : "12h")}
             className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded-xl transition-all"
           >
-            {clockMode === "12h" ? (
-              <ToggleRight />
-            ) : (
-              <ToggleLeft />
-            )}
+            {clockMode === "12h" ? <ToggleRight /> : <ToggleLeft />}
 
             <span>{clockMode}</span>
           </button>
@@ -260,7 +230,7 @@ export default function HybridWorkCalculator() {
               entryMinute,
               setEntryMinute,
               entryPeriod,
-              setEntryPeriod
+              setEntryPeriod,
             )
           ) : (
             <input
@@ -286,7 +256,7 @@ export default function HybridWorkCalculator() {
               exitMinute,
               setExitMinute,
               exitPeriod,
-              setExitPeriod
+              setExitPeriod,
             )
           ) : (
             <input
@@ -312,16 +282,12 @@ export default function HybridWorkCalculator() {
             <div className="flex items-center gap-2 mb-4">
               <TimerReset className="text-indigo-300" />
 
-              <h2 className="text-xl font-semibold">
-                Result
-              </h2>
+              <h2 className="text-xl font-semibold">Result</h2>
             </div>
 
             <div className="space-y-4">
               <div className="bg-black/20 rounded-2xl p-4">
-                <p className="text-gray-300 text-sm">
-                  Office Duration
-                </p>
+                <p className="text-gray-300 text-sm">Office Duration</p>
 
                 <p className="text-xl font-bold">
                   {formatDuration(result.officeHours)}
@@ -331,42 +297,28 @@ export default function HybridWorkCalculator() {
               <div className="bg-black/20 rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Home size={18} />
-                  <p className="font-medium">
-                    Apply WFH
-                  </p>
+                  <p className="font-medium">Apply WFH</p>
                 </div>
 
                 <div className="flex justify-between items-center mt-3">
                   <div>
-                    <p className="text-gray-400 text-sm">
-                      From
-                    </p>
+                    <p className="text-gray-400 text-sm">From</p>
 
-                    <p className="font-bold text-lg">
-                      {result.wfhFrom}
-                    </p>
+                    <p className="font-bold text-lg">{result.wfhFrom}</p>
                   </div>
 
-                  <div className="text-gray-500 text-2xl">
-                    →
-                  </div>
+                  <div className="text-gray-500 text-2xl">→</div>
 
                   <div className="text-right">
-                    <p className="text-gray-400 text-sm">
-                      To
-                    </p>
+                    <p className="text-gray-400 text-sm">To</p>
 
-                    <p className="font-bold text-lg">
-                      {result.wfhTo}
-                    </p>
+                    <p className="font-bold text-lg">{result.wfhTo}</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-indigo-500/20 border border-indigo-400/20 rounded-2xl p-4 text-center">
-                <p className="text-sm text-gray-300">
-                  Remaining Work Duration
-                </p>
+                <p className="text-sm text-gray-300">Remaining Work Duration</p>
 
                 <p className="text-2xl font-bold mt-1">
                   {formatDuration(result.remaining)}
@@ -379,6 +331,11 @@ export default function HybridWorkCalculator() {
         {/* Footer */}
         <div className="mt-5 text-center text-xs text-gray-400">
           Mandatory Work Duration: 9h 30m
+        </div>
+        <div className="mt-2 border-white/10">
+          <p className="text-center text-xs text-gray-600">
+            Designed & Developed by Anil
+          </p>
         </div>
       </div>
     </div>
