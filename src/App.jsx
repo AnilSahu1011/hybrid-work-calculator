@@ -208,13 +208,16 @@ export default function HybridWorkCalculator() {
             Hybrid Work Calculator
           </h1>
 
-          <p className="text-sm text-gray-300 mt-2">
+          <p className="text-sm text-gray-300 mt-1">
             Smart WFH timing calculator
+          </p>
+          <p className="text-sm text-gray-300 mt-1">
+            For Infosian
           </p>
         </div>
 
         {/* Clock Toggle */}
-        <div className="flex items-center justify-between bg-white/10 border border-white/20 rounded-2xl p-4 mb-5">
+        <div className="flex items-center justify-between bg-white/10 border border-white/20 rounded-2xl p-4 mb-4">
           <div>
             <p className="font-semibold">
               Clock Mode
@@ -374,7 +377,7 @@ export default function HybridWorkCalculator() {
         )}
 
         {/* Footer */}
-        <div className="mt-6 text-center text-xs text-gray-400">
+        <div className="mt-5 text-center text-xs text-gray-400">
           Mandatory Work Duration: 9h 30m
         </div>
       </div>
