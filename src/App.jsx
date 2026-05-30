@@ -278,7 +278,7 @@ export default function HybridWorkCalculator() {
 
         {/* Result */}
         {result && (
-          <div className="mt-6 bg-white/10 border border-white/20 rounded-3xl p-5">
+          <div className="mt-4 bg-white/10 border border-white/20 rounded-3xl p-5">
             <div className="flex items-center gap-2 mb-4">
               <TimerReset className="text-indigo-300" />
 
@@ -300,7 +300,7 @@ export default function HybridWorkCalculator() {
                   <p className="font-medium">Apply WFH</p>
                 </div>
 
-                <div className="flex justify-between items-center mt-3">
+                <div className="flex justify-between items-center mt-2">
                   <div>
                     <p className="text-gray-400 text-sm">From</p>
 
@@ -317,7 +317,7 @@ export default function HybridWorkCalculator() {
                 </div>
               </div>
 
-              <div className="bg-indigo-500/20 border border-indigo-400/20 rounded-2xl p-4 text-center">
+              <div className="bg-indigo-500/20 border border-indigo-400/20 rounded-2xl p-2 text-center">
                 <p className="text-sm text-gray-300">Remaining Work Duration</p>
 
                 <p className="text-2xl font-bold mt-1">
@@ -332,7 +332,7 @@ export default function HybridWorkCalculator() {
         <div className="mt-3 text-center text-xs text-gray-400">
           Mandatory Work Duration: 9h 30m
         </div>
-        <div className="mt-2 border-t border-white/10">
+        <div className="mt-2 border-white/10">
           <p className="text-center text-xs text-gray-600">
             Designed & Developed by Anil
           </p>
