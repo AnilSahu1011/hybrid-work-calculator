@@ -13,7 +13,7 @@ export default function HybridWorkCalculator() {
   const TOTAL_WORK_MINUTES = 9 * 60 + 30;
   const BUFFER_MINUTES = 10;
 
-  const [clockMode, setClockMode] = useState("12h");
+  const [clockMode, setClockMode] = useState("24h");
 
   // Default values
   const [entryHour, setEntryHour] = useState("10");
@@ -329,10 +329,10 @@ export default function HybridWorkCalculator() {
         )}
 
         {/* Footer */}
-        <div className="mt-5 text-center text-xs text-gray-400">
+        <div className="mt-3 text-center text-xs text-gray-400">
           Mandatory Work Duration: 9h 30m
         </div>
-        <div className="mt-2 border-white/10">
+        <div className="mt-2 border-t border-white/10">
           <p className="text-center text-xs text-gray-600">
             Designed & Developed by Anil
           </p>
