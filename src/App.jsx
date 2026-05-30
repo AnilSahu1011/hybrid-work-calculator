@@ -185,7 +185,7 @@ export default function HybridWorkCalculator() {
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-slate-900 to-black flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-5 text-white">
         {/* Header */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-3">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-500 flex items-center justify-center shadow-lg mb-4">
             <Briefcase size={30} />
           </div>
@@ -195,7 +195,6 @@ export default function HybridWorkCalculator() {
           <p className="text-sm text-gray-300 mt-1">
             Smart WFH timing calculator
           </p>
-          <p className="text-sm text-gray-300 mt-1">For Infosian</p>
         </div>
 
         {/* Clock Toggle */}
